@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>History - BudgetTracker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="wrap" style="max-width: 900px;">
+        <header>
+            <div class="header-top">
+                <div class="head-text">
+                     <h1 class="header">Transactions History</h1>
+                     <p>Audit log of all your activities including deletions.</p>
+                </div>
+            </div>
+            <div class="header-actions">
+                <button id="back-btn" class="theme-toggle" style="position: static; width: auto; padding: 0 15px; font-size: 1rem;">Back</button>
+                <button id="theme-toggle" class="theme-toggle" style="position: static;" aria-label="Toggle Dark Mode">🌙</button>
+            </div>
+        </header>
+
+        <div class="container" style="width: 100%; display: block;">
+            <div class="card" style="padding: 0; overflow: hidden;">
+                <table class="history-table">
+                    <thead>
+                        <tr>
+                            <th>Date & Time</th>
+                            <th>Action</th>
+                            <th>Description</th>
+                            <th>Amount</th>
+                        </tr>
+                    </thead>
+                    <tbody id="history-body">
+                        <!-- History rows will be here -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const historyBody = document.getElementById('history-body');
+        const themeToggle = document.getElementById('theme-toggle');
+        const backBtn = document.getElementById('back-btn');
+
+        // Check Auth using the consistent key
+        const currentUser = localStorage.getItem('currentUser');
+        if (!currentUser) {
+            window.location.href = 'login.html';
+        }
+
+        // Theme Logic
+        if (localStorage.getItem("theme") === "dark") {
+            document.body.classList.add("dark-mode");
+            themeToggle.innerText = "☀️";
+        }
+
+        themeToggle.addEventListener("click", () => {
+            document.body.classList.toggle("dark-mode");
+            const isDark = document.body.classList.contains("dark-mode");
+            themeToggle.innerText = isDark ? "☀️" : "🌙";
+            localStorage.setItem("theme", isDark ? "dark" : "light");
+        });
+
+        backBtn.addEventListener('click', () => {
+            window.location.href = 'index.html';
+        });
+
+        // Load History
+        const loadHistory = () => {
+            // Retrieve data using the user-specific key
+            const userData = JSON.parse(localStorage.getItem(`data_${currentUser}`)) || {};
+            const history = userData.history || [];
+            
+            // Sort by date desc
+            history.sort((a, b) => new Date(b.date) - new Date(a.date));
+
+            historyBody.innerHTML = '';
+            
+            if (history.length === 0) {
+                historyBody.innerHTML = '<tr><td colspan="4" style="text-align:center; padding: 20px;">No history found</td></tr>';
+                return;
+            }
+
+            history.forEach(item => {
+                const date = new Date(item.date).toLocaleString();
+                let amountClass = '';
+                if (item.type === 'ADD') amountClass = 'text-danger';
+                if (item.type === 'BUDGET') amountClass = 'text-success';
+                
+                // Formatting amount
+                const formattedAmount = item.amount ? `${item.amount}` : '-';
+
+                const row = `
+                    <tr>
+                        <td>${date}</td>
+                        <td><span class="badge ${item.type.toLowerCase()}">${item.type}</span></td>
+                        <td>${item.name || '-'}</td>
+                        <td class="${amountClass}">${formattedAmount}</td>
+                    </tr>
+                `;
+                historyBody.insertAdjacentHTML('beforeend', row);
+            });
+        };
+
+        loadHistory();
+    </script> 
+</body>
+</html>

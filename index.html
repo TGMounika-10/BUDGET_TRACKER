@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="./img/dollar.png">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <title>BudgetTracker</title>
+</head>
+<body>
+
+    
+    <div class="wrap">
+        <header>
+            <div class="header-top">
+                <div class="head-text">
+                     <h1 class="header"> Track your budget, transform your future!</h1> <br>
+                     <p>Effortlessly track expenses, manage spending, and reach your savings goals with a simple, smart budget tracker. 💰⚡</p>
+                </div>
+            </div>
+            <div class="header-actions">
+                 <span id="welcome-msg" style="font-size: 0.9rem; font-weight: 600;"></span>
+                 <button id="view-history-btn" class="theme-toggle" style="position: static; width: auto; font-size: 0.9rem; padding: 0 10px;">History</button>
+                 <button id="theme-toggle" class="theme-toggle" style="position: static;" aria-label="Toggle Dark Mode">🌙</button>
+                 <button id="logout-btn" class="theme-toggle" style="position: static; width: auto; font-size: 0.9rem; padding: 0 10px; background: var(--danger-color); color: white; border: none;">Logout</button>
+            </div>
+            <div class="head-img">
+                <img src="/img/head-img.png" alt="" width="350px">
+            </div>
+        
+        </header>
+        
+
+        <div class="container" style="width: 100%;">
+            
+            <!-- Dashboard / Status Section -->
+            <div class="outputcontainer">
+                <div class="card status-card">
+                    <h4>Total Budget</h4>
+                    <span id="t-amt"><h1>0</h1></span>
+                </div>
+                <div class="card status-card">
+                    <h4>Expenses</h4>
+                    <span id="exp-amt"><h1>0</h1></span>
+                </div>
+                <div class="card status-card">
+                    <h4>Total Balance</h4>
+                    <span id="bal-amt"><h1>0</h1></span>
+                </div>
+            </div>
+            <div id="balance-warning" class="hidden">⚠️ Warning: Balance is negative!</div>
+
+            <div class="subcontainer">
+                 <!-- Total amt -->
+                 <div class="totalamt card">
+                    <h3>Set Budget</h3>
+                    <div class="input-group">
+                        <input type="number" id="total" placeholder="Enter Total Amount">
+                        <button type="submit" id="total-btn">Set Budget</button>
+                    </div>
+                 </div>
+
+                 <!-- Expenditure -->
+                  <div class="useramt card">
+                    <h3>Add Expense</h3>
+                    <div class="input-group">
+                        <input type="text" id="title" placeholder="Expense Title">
+                        <input type="number" id="expenditure" placeholder="Cost">
+                        <button type="submit" id="expenditure-btn">Add Expense</button>
+                    </div>
+                  </div>
+            </div>
+        </div>
+
+        <div class="bottom-section">
+            <div class="chart-container">
+                <canvas id="expenseChart"></canvas>
+            </div>
+    
+            <div class="list">
+                <div class="list-header">
+                    <h3>Expense List</h3>
+                    <button id="clear-all-btn">Clear All</button>
+                </div>
+                <div class="list-container" id="list-c">
+    
+                </div>
+            </div>
+        </div>
+
+
+    </div>
+
+    <script src="script.js"></script>
+    
+</body>
+</html>
